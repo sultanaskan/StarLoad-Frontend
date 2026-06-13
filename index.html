@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarLoad - Multi-Platform Video Poster</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="bg-gray-900 text-gray-100 font-sans min-h-screen flex flex-col">
+
+    <header class="border-b border-gray-800 bg-gray-900 sticky top-0 z-50 px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center space-x-3">
+            <div class="bg-indigo-600 p-2 rounded-lg text-white">
+                <i class="fa-solid fa-share-nodes text-xl"></i>
+            </div>
+            <span
+                class="text-xl font-bold tracking-wide bg-gradient-to-r from-indigo-400 to-purple-500 bg-clip-text text-transparent">StarLoad</span>
+        </div>
+        <div class="text-sm text-gray-400">
+            <i class="fa-solid fa-circle text-green-500 text-xs mr-2 animate-pulse"></i>API Gateway Ready (Simulated)
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <div class="lg:col-span-5 space-y-6">
+            <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-video text-indigo-400"></i> 1. Select Your Video
+                </h2>
+
+                <div id="drop-zone"
+                    class="border-2 border-dashed border-gray-600 hover:border-indigo-500 rounded-xl p-8 text-center cursor-pointer transition bg-gray-850 flex flex-col items-center justify-center min-h-[220px]">
+                    <input type="file" id="video-input" accept="video/*" class="hidden">
+                    <div id="upload-prompt" class="space-y-3">
+                        <i class="fa-solid fa-cloud-arrow-up text-4xl text-gray-400"></i>
+                        <p class="text-sm text-gray-300">Drag & drop your video here, or <span
+                                class="text-indigo-400 font-medium">browse</span></p>
+                        <p class="text-xs text-gray-500">Supports MP4, MOV, or WebM (Max 500MB)</p>
+                    </div>
+                    <div id="preview-container" class="hidden w-full space-y-3">
+                        <video id="video-preview" controls class="w-full max-h-48 rounded-lg bg-black"></video>
+                        <p id="file-info" class="text-xs text-gray-400 truncate font-mono"></p>
+                        <button id="remove-video"
+                            class="text-xs text-red-400 hover:text-red-300 flex items-center gap-1 mx-auto mt-2">
+                            <i class="fa-solid fa-trash"></i> Remove Video
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-pen-to-square text-indigo-400"></i> 2. Global Details
+                </h2>
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Default
+                            Title</label>
+                        <input type="text" id="global-title" placeholder="My Awesome Video"
+                            class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500 text-gray-200">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Default
+                            Description / Captions</label>
+                        <textarea id="global-desc" rows="4"
+                            placeholder="Check out this brand new clip! #trending #video"
+                            class="w-full bg-gray-950 border border-gray-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500 text-gray-200 resize-none"></textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-6">
+            <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl">
+                <h2 class="text-lg font-semibold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-indigo-400"></i> 3. Destined Platforms & Tuning
+                </h2>
+
+                <div class="space-y-4">
+                    <div class="border border-gray-700 rounded-xl p-4 bg-gray-850 hover:border-gray-600 transition">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" id="sync-youtube"
+                                    class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700">
+                                <label for="sync-youtube" class="flex items-center gap-2 font-medium cursor-pointer">
+                                    <i class="fa-brands fa-youtube text-red-500 text-xl"></i> YouTube / Shorts
+                                </label>
+                            </div>
+                            <span
+                                class="text-xs bg-green-900/50 text-green-400 px-2 py-0.5 rounded border border-green-800">Connected</span>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-700 rounded-xl p-4 bg-gray-850 hover:border-gray-600 transition">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" id="sync-instagram"
+                                    class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700">
+                                <label for="sync-instagram" class="flex items-center gap-2 font-medium cursor-pointer">
+                                    <i class="fa-brands fa-instagram text-pink-500 text-xl"></i> Instagram Reels
+                                </label>
+                            </div>
+                            <span
+                                class="text-xs bg-green-900/50 text-green-400 px-2 py-0.5 rounded border border-green-800">Connected</span>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-700 rounded-xl p-4 bg-gray-850 hover:border-gray-600 transition">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" id="sync-tiktok"
+                                    class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700">
+                                <label for="sync-tiktok" class="flex items-center gap-2 font-medium cursor-pointer">
+                                    <i class="fa-brands fa-tiktok text-teal-400 text-xl"></i> TikTok
+                                </label>
+                            </div>
+                            <span
+                                class="text-xs bg-green-900/50 text-green-400 px-2 py-0.5 rounded border border-green-800">Connected</span>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-700 rounded-xl p-4 bg-gray-850 hover:border-gray-600 transition">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <input type="checkbox" id="sync-linkedin"
+                                    class="w-5 h-5 rounded text-indigo-600 focus:ring-indigo-500 border-gray-600 bg-gray-700">
+                                <label for="sync-linkedin" class="flex items-center gap-2 font-medium cursor-pointer">
+                                    <i class="fa-brands fa-linkedin text-blue-500 text-xl"></i> LinkedIn Video
+                                </label>
+                            </div>
+                            <span
+                                class="text-xs bg-green-900/50 text-green-400 px-2 py-0.5 rounded border border-green-800">Connected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gray-800 p-6 rounded-2xl border border-gray-700 shadow-xl space-y-4">
+                <button id="publish-btn"
+                    class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-6 rounded-xl transition shadow-lg shadow-indigo-600/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 text-base">
+                    <i class="fa-solid fa-paper-plane"></i> Blast to Selected Platforms
+                </button>
+
+                <div id="status-console"
+                    class="hidden bg-gray-950 border border-gray-800 rounded-xl p-4 font-mono text-xs space-y-3">
+                    <div class="flex justify-between text-gray-400">
+                        <span>Uploading queue status...</span>
+                        <span id="overall-percentage">0%</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-1.5 overflow-hidden">
+                        <div id="master-progress-bar"
+                            class="bg-gradient-to-r from-indigo-500 to-purple-500 h-1.5 rounded-full transition-all duration-300"
+                            style="width: 0%"></div>
+                    </div>
+                    <div id="console-logs"
+                        class="space-y-1 text-gray-500 max-h-32 overflow-y-auto pt-2 border-t border-gray-900">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    
+    <footer class="border-t border-gray-800 bg-gray-950/50 py-4 text-center text-xs text-gray-500">
+        &copy; 2026 StarLoad UI. Built using HTML, CSS (Tailwind) & Vanilla JavaScript.
+    </footer>
+
+    <script>
+        // DOM Elements
+        const dropZone = document.getElementById('drop-zone');
+        const videoInput = document.getElementById('video-input');
+        const uploadPrompt = document.getElementById('upload-prompt');
+        const previewContainer = document.getElementById('preview-container');
+        const videoPreview = document.getElementById('video-preview');
+        const fileInfo = document.getElementById('file-info');
+        const removeVideoBtn = document.getElementById('remove-video');
+        const publishBtn = document.getElementById('publish-btn');
+        const statusConsole = document.getElementById('status-console');
+        const masterProgressBar = document.getElementById('master-progress-bar');
+        const overallPercentage = document.getElementById('overall-percentage');
+        const consoleLogs = document.getElementById('console-logs');
+
+        let selectedVideoFile = null;
+
+        // --- Drag & Drop Handlers ---
+        dropZone.addEventListener('click', () => videoInput.click());
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-indigo-500', 'bg-gray-800');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-indigo-500', 'bg-gray-800');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-indigo-500', 'bg-gray-800');
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type.startsWith('video/')) {
+                handleVideoSelection(files[0]);
+            } else {
+                alert('Please upload a valid video file.');
+            }
+        });
+
+        videoInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleVideoSelection(e.target.files[0]);
+            }
+        });
+
+        function handleVideoSelection(file) {
+            selectedVideoFile = file;
+            fileInfo.innerText = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
+
+            const fileURL = URL.createObjectURL(file);
+            videoPreview.src = fileURL;
+
+            uploadPrompt.classList.add('hidden');
+            previewContainer.classList.remove('hidden');
+        }
+
+        removeVideoBtn.addEventListener('click', (e) => {
+            e.stopPropagation(); // Stop click expanding to dropZone
+            selectedVideoFile = null;
+            videoPreview.src = '';
+            previewContainer.classList.add('hidden');
+            uploadPrompt.classList.remove('hidden');
+            videoInput.value = '';
+        });
+
+        // --- Mock Upload System to show UI execution flow ---
+        publishBtn.addEventListener('click', () => {
+            // Validations
+            if (!selectedVideoFile) {
+                alert('Please select or upload a video file first!');
+                return;
+            }
+
+            const platforms = [];
+            if (document.getElementById('sync-youtube').checked) platforms.push('YouTube');
+            if (document.getElementById('sync-instagram').checked) platforms.push('Instagram');
+            if (document.getElementById('sync-tiktok').checked) platforms.push('TikTok');
+            if (document.getElementById('sync-linkedin').checked) platforms.push('LinkedIn');
+
+            if (platforms.length === 0) {
+                alert('Please select at least one social media platform to upload to.');
+                return;
+            }
+
+            // UI Adjustments during Simulated Processing
+            publishBtn.disabled = true;
+            statusConsole.classList.remove('hidden');
+            consoleLogs.innerHTML = '';
+
+            logMessage('Initializing secure connection protocols...', 'info');
+            logMessage(`Preparing raw chunks for video: ${selectedVideoFile.name}`, 'info');
+
+            let overallProgress = 0;
+            const interval = setInterval(() => {
+                overallProgress += 5;
+                if (overallProgress <= 100) {
+                    masterProgressBar.style.width = `${overallProgress}%`;
+                    overallPercentage.innerText = `${overallProgress}%`;
+
+                    if (overallProgress === 25) {
+                        logMessage('Uploading payload to secure pipeline cloud server...', 'info');
+                    }
+                    if (overallProgress === 50) {
+                        platforms.forEach(platform => {
+                            logMessage(`[${platform} API] Handshake established. Dispatching file data stream...`, 'warning');
+                        });
+                    }
+                    if (overallProgress === 80) {
+                        platforms.forEach(platform => {
+                            logMessage(`[${platform} API] Processing metadata, title configurations, and captions...`, 'warning');
+                        });
+                    }
+                } else {
+                    clearInterval(interval);
+                    platforms.forEach(platform => {
+                        logMessage(`[${platform}] Successfully published! 🎉`, 'success');
+                    });
+                    logMessage('All processes finished effectively.', 'success');
+                    publishBtn.disabled = false;
+                }
+            }, 250);
+        });
+
+        function logMessage(text, type) {
+            const logLine = document.createElement('div');
+            if (type === 'success') logLine.className = 'text-green-400 font-semibold';
+            else if (type === 'warning') logLine.className = 'text-amber-400';
+            else logLine.className = 'text-gray-400';
+
+            const time = new Date().toLocaleTimeString();
+            logLine.innerText = `[${time}] ${text}`;
+            consoleLogs.appendChild(logLine);
+            consoleLogs.scrollTop = consoleLogs.scrollHeight; // Auto-scroll
+        }
+    </script>
+</body>
+
+</html>
